@@ -1,0 +1,22 @@
+# AuroraAssetEditor - Traducción al español por JRS11InGame
+# Registro de cambios original: Swizzy (dominio público / Unlicense)
+
+v1.2
+ ~ Corregido un error por el que el archivo JSON de configuración no se sobrescribía correctamente con FTP
+ ~ Corregido un error por el que no se guardaba la configuración sin hacer primero una prueba de conexión
+ ~ Corregido un error que causaba problemas tras ~ 10 minutos sin hacer nada
+ + Añadido soporte para la búsqueda por palabras clave en xbox.com; mis observaciones indican que solo busca títulos que empiezan con las palabras que escribes... la búsqueda se realiza en xbox.com. ¡Muchas gracias a JQE por su apoyo en esto!
+ ~ Corregido un error que hacía que la aplicación se cerrara cuando no había conexión a Internet
+ - Eliminado el modo avanzado -> las opciones del menú de configuración se habilitan por defecto, ya que ahora son totalmente compatibles (desde Aurora 0.6b no causarán ningún problema)
+
+v1.1
+ + Añadido soporte para leer archivos de recursos de FSD y convertirlos a recursos de Aurora - Gracias por actualizar la DLL para leer DDS, MaesterRowen
+         también gracias por ayudarme con la estructura de estos archivos, ¡sin ti esta aplicación no habría existido!
+ + Añadido el guardado de todos los recursos de una sola vez - ¡Gracias por la sugerencia, felida!
+ + Añadido soporte para descargar recursos desde xbox.com y/o Xboxunity.net
+ + Añadido un icono gracias a RAP7HOR
+ + Movido todo el procesamiento a un hilo en segundo plano y añadido un indicador de ocupado para que la aplicación no se congele y demás...
+ + Añadido soporte FTP; ahora puedes cargar/guardar tus recursos directamente desde tu red mediante FTP (requiere que Aurora esté en ejecución para que funcione)
+
+v1.0
+ + Versión inicial

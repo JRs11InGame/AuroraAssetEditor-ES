@@ -1,0 +1,92 @@
+﻿<Window x:Class="AuroraAssetEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:AuroraAssetEditor.Controls"
+        Title="Aurora Asset Editor v{0}.{1} (ES) - Traducción por JRS11InGame | Original: Swizzy &amp; MaesterRowen"
+        Width="550"
+        Height="350"
+        MinWidth="550"
+        MinHeight="350"
+        AllowDrop="True"
+        PreviewDragEnter="OnDragEnter">
+    <Grid>
+        <Grid ZIndex="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Menu Grid.Row="0"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Top"
+                  Background="White">
+                <MenuItem ContextMenuOpening="FileOpening" Header="Archivo">
+                    <MenuItem Click="CreateNewOnClick" Header="Crear nuevo archivo de recurso" />
+                    <MenuItem Click="LoadAssetOnClick" Header="Cargar archivo de recurso" />
+                    <MenuItem Click="SaveAllAssetsOnClick" Header="Guardar todos los recursos" />
+                    <MenuItem x:Name="FtpUpload"
+                              Click="SaveAllAssetsFtpOnClick"
+                              Header="Guardar todos los recursos en FTP" />
+                    <Separator />
+                    <MenuItem Click="SaveBoxartOnClick" Header="Guardar recurso de portada" />
+                    <MenuItem Click="SaveBackgroundOnClick" Header="Guardar recurso de fondo" />
+                    <MenuItem Click="SaveScreenshotsOnClick" Header="Guardar recurso de capturas de pantalla" />
+                    <MenuItem Click="SaveIconBannerOnClick" Header="Guardar recurso de icono/banner" />
+                    <Separator />
+                    <MenuItem Click="ExitOnClick" Header="Salir" />
+                </MenuItem>
+                <MenuItem x:Name="SettingsMenu" Header="Configuración">
+                    <MenuItem x:Name="AutoResizeImages"
+                              Header="Redimensionar imágenes automáticamente"
+                              IsCheckable="True"
+                              IsChecked="True" />
+                    <MenuItem x:Name="UseCompression"
+                              Header="Usar compresión"
+                              IsCheckable="True"
+                              IsChecked="True" />
+                </MenuItem>
+                <MenuItem x:Name="EditMenu"
+                          Header="Editar"
+                          SubmenuOpened="EditMenuOpened" />
+            </Menu>
+            <TabControl Grid.Row="1"
+                        Margin="10"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        SelectionChanged="TabChanged">
+                <TabItem x:Name="BoxartTab" Header="Portada" />
+                <TabItem x:Name="BackgroundTab" Header="Fondo" />
+                <TabItem x:Name="IconBannerTab" Header="Icono/Banner" />
+                <TabItem x:Name="ScreenshotsTab" Header="Capturas de pantalla" />
+                <TabItem x:Name="OnlineAssetsTab"
+                         Header="Recursos en línea"
+                         x:FieldModifier="private" />
+                <TabItem x:Name="FtpAssetsTab"
+                         Header="Recursos FTP"
+                         x:FieldModifier="private" />
+            </TabControl>
+        </Grid>
+        <Grid x:Name="BusyIndicator"
+              Visibility="Collapsed"
+              ZIndex="1">
+            <Grid.Background>
+                <SolidColorBrush Opacity="0.7" Color="DimGray" />
+            </Grid.Background>
+            <Grid MinWidth="100"
+                  MinHeight="100"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  Background="WhiteSmoke">
+                <Grid Opacity="0.2" ZIndex="0">
+                    <controls:CircularProgressBar Visibility="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Grid}}}" />
+                </Grid>
+                <Grid ZIndex="1">
+                    <TextBlock Margin="20"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontWeight="Bold"
+                               Text="Por favor, espere mientras se procesa su solicitud..." />
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

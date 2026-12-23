@@ -1,0 +1,99 @@
+﻿<!-- AuroraAssetEditor - Traducción al español por JRS11InGame -->
+<UserControl x:Class="AuroraAssetEditor.Controls.FtpAssetsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d" AllowDrop="True" PreviewDragEnter="OnDragEnter" Drop="OnDrop" Background="WhiteSmoke">
+    <Grid Margin="10, 10, 10, 0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <GroupBox Grid.Column="0" Header="Configuración" BorderBrush="Black">
+                <Grid Margin="10, 0, 10, 5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="150" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="150" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" HorizontalAlignment="Right" Margin="0, 5, 10, 5"
+                               Text="Dirección IP:" VerticalAlignment="Center" />
+                    <TextBox x:Name="IpBox" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch"
+                             Margin="0, 5" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right" Margin="10, 5, 10, 5"
+                               Text="Puerto:" VerticalAlignment="Center" />
+                    <TextBox x:Name="PortBox" Grid.Row="0" Grid.Column="3" HorizontalAlignment="Stretch" Margin="0, 5"
+                             Text="21" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right" Margin="0, 5, 10, 5"
+                               Text="Usuario:" VerticalAlignment="Center" />
+                    <TextBox x:Name="UserBox" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" Margin="0, 5"
+                             Text="xboxftp" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="1" Grid.Column="2" HorizontalAlignment="Right" Margin="10, 5, 10, 5"
+                               Text="Contraseña:" VerticalAlignment="Center" />
+                    <TextBox x:Name="PassBox" Grid.Row="1" Grid.Column="3" HorizontalAlignment="Stretch" Margin="0, 5"
+                             Text="xboxftp" VerticalAlignment="Center" />
+                    <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal">
+                        <Button Content="Probar conexión" Margin="0, 5" Padding="10, 5" Click="TestConnectionClick" />
+                        <Button Content="Guardar configuración" Margin="5, 5" Padding="10, 5" Click="SaveSettingsClick" />
+                    </StackPanel>
+                    <Button Grid.Row="2" Grid.Column="3" Content="Obtener recursos" Margin="0, 5" Padding="10, 5"
+                            HorizontalAlignment="Right" Click="GetAssetsClick" />
+                </Grid>
+            </GroupBox>
+        </Grid>
+        <GroupBox Header="Recursos disponibles" BorderBrush="Black" Grid.Row="1">
+            <DataGrid x:Name="FtpAssetsBox" IsTextSearchEnabled="False" AlternationCount="2"
+                      AutoGenerateColumns="False" CanUserSortColumns="True" CanUserReorderColumns="True"
+                      CanUserResizeColumns="True" CanUserResizeRows="False" AlternatingRowBackground="LightGray"
+                      HeadersVisibility="Column" ColumnWidth="*" CanUserDeleteRows="False" CanUserAddRows="False"
+                      SelectionMode="Single" SelectionUnit="FullRow" Background="WhiteSmoke" RowBackground="WhiteSmoke"
+                      IsReadOnly="True" ContextMenuOpening="FtpAssetsBoxContextOpening">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Título" Binding="{Binding TitleName}" Width="*"/>
+                    <DataGridTextColumn Header="ID de base de datos" Binding="{Binding DatabaseId}" Width="Auto"/>
+                    <DataGridTextColumn Header="TitleID" Binding="{Binding TitleId}" Width="Auto"/>
+                    <DataGridTextColumn Header="MediaID" Binding="{Binding MediaId}" Width="Auto"/>
+                    <DataGridTextColumn Header="Disco" Binding="{Binding DiscNum}" Width="Auto"/>
+                </DataGrid.Columns>
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Obtener todos los recursos" Click="GetFtpAssetsClick"/>
+                        <MenuItem Header="Obtener portada" Click="GetBoxartClick"/>
+                        <MenuItem Header="Obtener fondo" Click="GetBackgroundClick"/>
+                        <MenuItem Header="Obtener icono/banner" Click="GetIconBannerClick"/>
+                        <MenuItem Header="Obtener capturas de pantalla" Click="GetScreenshotsClick"/>
+                        <Separator/>
+                        <MenuItem Header="Guardar todos los recursos" Click="SaveFtpAssetsClick"/>
+                        <MenuItem Header="Guardar portada" Click="SaveBoxartClick"/>
+                        <MenuItem Header="Guardar fondo" Click="SaveBackgroundClick"/>
+                        <MenuItem Header="Guardar icono/banner" Click="SaveIconBannerClick"/>
+                        <MenuItem Header="Guardar capturas de pantalla" Click="SaveScreenshotsClick"/>
+                        <Separator/>
+                        <MenuItem Header="Eliminar todos los recursos" Click="RemoveFtpAssetsClick"/>
+                        <MenuItem Header="Eliminar portada" Click="RemoveBoxartClick"/>
+                        <MenuItem Header="Eliminar fondo" Click="RemoveBackgroundClick"/>
+                        <MenuItem Header="Eliminar icono/banner" Click="RemoveIconBannerClick"/>
+                        <MenuItem Header="Eliminar capturas de pantalla" Click="RemoveScreenshotsClick"/>
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+            </DataGrid>
+        </GroupBox>
+        <StatusBar Grid.Row="2" HorizontalAlignment="Stretch"
+                   VerticalAlignment="Bottom" Background="WhiteSmoke">
+            <TextBlock Name="Status" x:FieldModifier="private" />
+        </StatusBar>
+    </Grid>
+</UserControl>
