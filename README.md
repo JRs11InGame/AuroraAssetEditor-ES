@@ -28,3 +28,8 @@ Gracias también a gavin_darkglider y felida por ayudarme a probar esto :)
 - **Licencia:** el proyecto original se distribuye bajo **Unlicense** (dominio público). Esta traducción se publica respetando la misma licencia.
 
 > Si encuentras algún error de traducción o quieres colaborar, abre un *issue* o un *pull request* en el repositorio de esta traducción.
+> ## Capturas de pantalla
+
+![Ventana principal](captura1.png)
+![Recursos FTP](captura2.png)
+![Menú contextual](captura3.png)
